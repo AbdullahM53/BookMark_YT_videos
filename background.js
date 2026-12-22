@@ -4,8 +4,10 @@ chrome.tabs.onUpdated.addListener((tabId, tab) => {
     const urlParameters = new URLSearchParams(queryParameters);
 
     chrome.tabs.sendMessage(tabId, {
-      type: "NEW",
-      videoId: urlParameters.get("v"),
-    });
+  type: "NEW",
+  videoId: urlParameters.get("v"),
+  }).catch((error) => {
+    console.log("Could not send message:", error.message);
+  });
   }
 });
